@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Imperio Plástico del Valle</title>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body{
+      background:#f4f7f5;
+      color:#222;
+      overflow-x:hidden;
+    }
+
+    html{
+      scroll-behavior:smooth;
+    }
+
+    /* NAVBAR */
+
+    header{
+      position:fixed;
+      top:0;
+      width:100%;
+      background:#0d3b2e;
+      color:white;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:18px 50px;
+      z-index:1000;
+      box-shadow:0 2px 10px rgba(0,0,0,.2);
+    }
+
+    .logo{
+      font-size:28px;
+      font-weight:bold;
+      color:#6fffab;
+    }
+
+    nav a{
+      color:white;
+      text-decoration:none;
+      margin-left:25px;
+      font-weight:bold;
+      transition:.3s;
+    }
+
+    nav a:hover{
+      color:#6fffab;
+    }
+
+    /* HERO */
+
+    .hero{
+      height:100vh;
+      background:
+      linear-gradient(rgba(0,0,0,.6), rgba(0,0,0,.6)),
+      url('https://images.unsplash.com/photo-1621451537084-482c73073a0f?q=80&w=1600&auto=format&fit=crop');
+      background-size:cover;
+      background-position:center;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      color:white;
+      padding:20px;
+    }
+
+    .hero-content{
+      max-width:900px;
+      animation:fadeIn 2s ease;
+    }
+
+    .hero h1{
+      font-size:65px;
+      margin-bottom:25px;
+      line-height:1.2;
+    }
+
+    .hero p{
+      font-size:22px;
+      line-height:1.7;
+      margin-bottom:35px;
+    }
+
+    .btn{
+      background:#39b36b;
+      color:white;
+      padding:16px 35px;
+      text-decoration:none;
+      border-radius:10px;
+      font-size:18px;
+      font-weight:bold;
+      transition:.3s;
+      display:inline-block;
+    }
+
+    .btn:hover{
+      background:#2a8d53;
+      transform:scale(1.05);
+    }
+
+    /* SECTIONS */
+
+    section{
+      padding:100px 60px;
+    }
+
+    .title{
+      text-align:center;
+      margin-bottom:60px;
+    }
+
+    .title h2{
+      font-size:45px;
+      color:#0d3b2e;
+      margin-bottom:15px;
+    }
+
+    .title p{
+      color:#666;
+      font-size:18px;
+    }
+
+    /* CARDS */
+
+    .cards{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+      gap:30px;
+    }
+
+    .card{
+      background:white;
+      padding:35px;
+      border-radius:18px;
+      box-shadow:0 5px 15px rgba(0,0,0,.1);
+      transition:.4s;
+    }
+
+    .card:hover{
+      transform:translateY(-10px);
+    }
+
+    .card h3{
+      color:#0d3b2e;
+      margin-bottom:20px;
+      font-size:24px;
+    }
+
+    .card p{
+      line-height:1.7;
+      color:#555;
+    }
+
+    /* PROBLEM */
+
+    .problem{
+      background:#fff;
+    }
+
+    .problem-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:25px;
+    }
+
+    .problem-box{
+      background:#f8f8f8;
+      padding:30px;
+      border-left:6px solid #39b36b;
+      border-radius:12px;
+    }
+
+    .problem-box h4{
+      margin-bottom:15px;
+      color:#0d3b2e;
+      font-size:22px;
+    }
+
+    /* PROCESS */
+
+    .process{
+      background:#0d3b2e;
+      color:white;
+    }
+
+    .steps{
+      display:flex;
+      flex-wrap:wrap;
+      justify-content:center;
+      gap:25px;
+    }
+
+    .step{
+      background:white;
+      color:#0d3b2e;
+      width:230px;
+      padding:30px;
+      border-radius:20px;
+      text-align:center;
+      transition:.4s;
+    }
+
+    .step:hover{
+      transform:scale(1.05);
+    }
+
+    .step span{
+      display:block;
+      font-size:45px;
+      margin-bottom:15px;
+    }
+
+    /* IMPACT */
+
+    .impact-container{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:25px;
+    }
+
+    .impact-box{
+      background:#39b36b;
+      color:white;
+      text-align:center;
+      padding:40px 20px;
+      border-radius:18px;
+    }
+
+    .impact-box h3{
+      font-size:45px;
+      margin-bottom:10px;
+    }
+
+    /* INTERVIEW */
+
+    .interviews{
+      background:#f0f5f2;
+    }
+
+    .testimonial{
+      background:white;
+      padding:30px;
+      border-radius:18px;
+      margin-bottom:25px;
+      box-shadow:0 4px 12px rgba(0,0,0,.08);
+    }
+
+    .testimonial h4{
+      color:#0d3b2e;
+      margin-bottom:15px;
+    }
+
+    /* VALUE */
+
+    .value{
+      background:#ffffff;
+    }
+
+    .value-content{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:40px;
+    }
+
+    .value-box{
+      background:#f8f8f8;
+      padding:35px;
+      border-radius:18px;
+    }
+
+    .value-box h3{
+      color:#0d3b2e;
+      margin-bottom:20px;
+    }
+
+    /* CTA */
+
+    .cta{
+      background:
+      linear-gradient(rgba(0,0,0,.7), rgba(0,0,0,.7)),
+      url('https://images.unsplash.com/photo-1604187351574-c75ca79f5807?q=80&w=1600&auto=format&fit=crop');
+      background-size:cover;
+      background-position:center;
+      color:white;
+      text-align:center;
+    }
+
+    .cta h2{
+      font-size:50px;
+      margin-bottom:25px;
+    }
+
+    .cta p{
+      font-size:20px;
+      line-height:1.8;
+      max-width:800px;
+      margin:auto;
+      margin-bottom:35px;
+    }
+
+    /* FOOTER */
+
+    footer{
+      background:#111;
+      color:white;
+      text-align:center;
+      padding:35px;
+    }
+
+    /* ANIMATION */
+
+    @keyframes fadeIn{
+      from{
+        opacity:0;
+        transform:translateY(20px);
+      }
+
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width:900px){
+
+      header{
+        flex-direction:column;
+        gap:15px;
+      }
+
+      .hero h1{
+        font-size:45px;
+      }
+
+      .hero p{
+        font-size:18px;
+      }
+
+      section{
+        padding:80px 25px;
+      }
+
+      .value-content{
+        grid-template-columns:1fr;
+      }
+
+    }
+
+  </style>
+  <!-- Estilos del chat de n8n -->
+  <link href="https://cdn.jsdelivr.net/npm/@n8n/chat/dist/style.css" rel="stylesheet" />
+
+  <style>
+    /* ====================================================
+       PERSONALIZACIÓN CHAT N8N — Imperio Plástico del Valle
+       Paleta: Verde oscuro + Verde medio + Blanco
+    ==================================================== */
+
+    /* Variables del tema del chat */
+    :root {
+      --chat--color-primary:            #0d3b2e;
+      --chat--color-primary-shade-50:   #0b3228;
+      --chat--color-primary-shade-100:  #092920;
+      --chat--color-secondary:          #39b36b;
+      --chat--color-secondary-shade-50: #2e9558;
+      --chat--color-white:              #ffffff;
+      --chat--color-light:              #f0f5f2;
+      --chat--color-light-shade-50:     #e6efe9;
+      --chat--color-light-shade-100:    #d4e8db;
+      --chat--color-medium:             #6b8f7a;
+      --chat--color-dark:               #0d3b2e;
+      --chat--color-disabled:           #9ec4b0;
+      --chat--color-typing:             #39b36b;
+
+      /* Ventana del chat */
+      --chat--window--width:            370px;
+      --chat--window--height:           580px;
+
+      /* Header */
+      --chat--header-height:            auto;
+      --chat--header--padding:          18px 20px;
+      --chat--header--background:       #0d3b2e;
+      --chat--header--color:            #ffffff;
+      --chat--header--border-bottom:    2px solid #39b36b;
+
+      /* Toggle (botón flotante) */
+      --chat--toggle--background:       #39b36b;
+      --chat--toggle--hover--background:#2e9558;
+      --chat--toggle--active--background:#0d3b2e;
+      --chat--toggle--color:            #ffffff;
+      --chat--toggle--size:             60px;
+
+      /* Mensajes del bot */
+      --chat--message--bot--background: #f0f5f2;
+      --chat--message--bot--color:      #0d3b2e;
+      --chat--message--bot--border:     1px solid #c8e0d0;
+
+      /* Mensajes del usuario */
+      --chat--message--user--background:#39b36b;
+      --chat--message--user--color:     #ffffff;
+
+      /* Input */
+      --chat--input--background:        #ffffff;
+      --chat--input--border-color:      #39b36b;
+      --chat--input--placeholder--color:#6b8f7a;
+
+      /* Botón enviar */
+      --chat--color-primary:            #39b36b;
+
+      /* Bordes redondeados */
+      --chat--border-radius:            14px;
+      --chat--message--border-radius:   12px;
+
+      /* Sombra de la ventana */
+      --chat--window--box-shadow:       0 8px 32px rgba(13,59,46,0.25);
+    }
+
+    /* Ajustes extra para coherencia visual */
+    .n8n-chat .chat-window {
+      font-family: 'Segoe UI', Arial, sans-serif !important;
+      border: 2px solid #39b36b !important;
+      border-radius: 18px !important;
+      overflow: hidden;
+    }
+
+    .n8n-chat .chat-header {
+      background: linear-gradient(135deg, #0d3b2e 0%, #1a5c44 100%) !important;
+    }
+
+    .n8n-chat .chat-header h1,
+    .n8n-chat .chat-header p {
+      color: #ffffff !important;
+    }
+
+    .n8n-chat .chat-input-wrapper {
+      border-top: 2px solid #d4e8db !important;
+      background: #f8fbf9 !important;
+    }
+
+    .n8n-chat .chat-input {
+      border: 1.5px solid #39b36b !important;
+      border-radius: 10px !important;
+      background: #ffffff !important;
+      color: #0d3b2e !important;
+    }
+
+    .n8n-chat .chat-input:focus {
+      outline: none !important;
+      box-shadow: 0 0 0 3px rgba(57,179,107,0.2) !important;
+    }
+
+    .n8n-chat button[type="submit"],
+    .n8n-chat .chat-send-button {
+      background: #39b36b !important;
+      border-radius: 10px !important;
+      transition: background .3s !important;
+    }
+
+    .n8n-chat button[type="submit"]:hover,
+    .n8n-chat .chat-send-button:hover {
+      background: #2e9558 !important;
+    }
+
+    /* ---- RESPONSIVE ---- */
+    @media (max-width: 480px) {
+      :root {
+        --chat--window--width:  100vw;
+        --chat--window--height: 70vh;
+      }
+
+      .n8n-chat .chat-window {
+        width: 100vw !important;
+        height: 70vh !important;
+        bottom: 0 !important;
+        right: 0 !important;
+        border-radius: 18px 18px 0 0 !important;
+        border-bottom: none !important;
+      }
+
+      .n8n-chat .chat-toggle {
+        bottom: 18px !important;
+        right: 18px !important;
+      }
+    }
+
+    @media (min-width: 481px) and (max-width: 768px) {
+      :root {
+        --chat--window--width:  340px;
+        --chat--window--height: 520px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+
+  <header>
+
+    <div class="logo">
+      EcoBolsas Circular Cali
+    </div>
+
+    <nav>
+      <a href="#problema">Problema</a>
+      <a href="#proyecto">Proyecto</a>
+      <a href="#proceso">Proceso</a>
+      <a href="#impacto">Impacto</a>
+      <a href="#valor">Valor</a>
+    </nav>
+
+  </header>
+
+  <!-- HERO -->
+
+  <section class="hero">
+
+    <div class="hero-content">
+
+      <h1>
+        Transformamos residuos plásticos en soluciones sostenibles
+      </h1>
+
+      <p>
+        Proyecto de innovación enfocado en economía circular,
+        reciclaje responsable y fabricación de bolsas reutilizables
+        con plástico recuperado en Cali.
+      </p>
+
+      <a href="#proyecto" class="btn">
+        Explorar Proyecto
+      </a>
+
+    </div>
+
+  </section>
+
+  <!-- PROBLEM -->
+
+  <section id="problema" class="problem">
+
+    <div class="title">
+
+      <h2>Problema identificado</h2>
+
+      <p>
+        Hallazgos obtenidos en la investigación de mercado
+      </p>
+
+    </div>
+
+    <div class="problem-grid">
+
+      <div class="problem-box">
+        <h4>♻ Bajo reciclaje</h4>
+
+        <p>
+          Gran parte de los residuos plásticos no son aprovechados
+          adecuadamente y terminan contaminando el ambiente.
+        </p>
+      </div>
+
+      <div class="problem-box">
+        <h4>🗑 Uso excesivo</h4>
+
+        <p>
+          El consumo de plásticos de un solo uso sigue creciendo
+          en comercios y hogares.
+        </p>
+      </div>
+
+      <div class="problem-box">
+        <h4>🏭 Pocas alternativas</h4>
+
+        <p>
+          Existen pocas soluciones accesibles que integren
+          reciclaje, reutilización e impacto social.
+        </p>
+      </div>
+
+      <div class="problem-box">
+        <h4>📚 Falta de cultura ambiental</h4>
+
+        <p>
+          Muchas personas desconocen la correcta separación
+          y aprovechamiento de residuos.
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- PROJECT -->
+
+  <section id="proyecto">
+
+    <div class="title">
+
+      <h2>¿Qué es EcoBolsas Circular Cali?</h2>
+
+      <p>
+        Solución de economía circular enfocada en reciclaje y reutilización
+      </p>
+
+    </div>
+
+    <div class="cards">
+
+      <div class="card">
+        <h3>🌎 Impacto ambiental</h3>
+
+        <p>
+          Reducimos residuos plásticos mediante procesos
+          de transformación y reutilización responsable.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>👥 Impacto social</h3>
+
+        <p>
+          Integramos recicladores y comunidad dentro
+          de la cadena de aprovechamiento.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>💡 Innovación</h3>
+
+        <p>
+          Incorporamos seguimiento de impacto,
+          educación ambiental y reutilización sostenible.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>🛍 Producto</h3>
+
+        <p>
+          Fabricamos bolsas reutilizables elaboradas
+          con plástico recuperado.
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- PROCESS -->
+
+  <section id="proceso" class="process">
+
+    <div class="title">
+
+      <h2 style="color:white;">
+        ¿Cómo funciona?
+      </h2>
+
+      <p style="color:#ddd;">
+        Modelo funcional del proyecto
+      </p>
+
+    </div>
+
+    <div class="steps">
+
+      <div class="step">
+        <span>1️⃣</span>
+        <h3>Recolección</h3>
+        <p>Recuperación de residuos plásticos.</p>
+      </div>
+
+      <div class="step">
+        <span>2️⃣</span>
+        <h3>Clasificación</h3>
+        <p>Separación y limpieza del material.</p>
+      </div>
+
+      <div class="step">
+        <span>3️⃣</span>
+        <h3>Transformación</h3>
+        <p>Procesamiento del plástico reciclado.</p>
+      </div>
+
+      <div class="step">
+        <span>4️⃣</span>
+        <h3>Fabricación</h3>
+        <p>Producción de bolsas reutilizables.</p>
+      </div>
+
+      <div class="step">
+        <span>5️⃣</span>
+        <h3>Distribución</h3>
+        <p>Entrega a comercios y consumidores.</p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- IMPACT -->
+
+  <section id="impacto">
+
+    <div class="title">
+
+      <h2>Impacto proyectado</h2>
+
+      <p>
+        Primera aproximación de resultados esperados
+      </p>
+
+    </div>
+
+    <div class="impact-container">
+
+      <div class="impact-box">
+        <h3>2 Ton</h3>
+        <p>Plástico recuperado mensual</p>
+      </div>
+
+      <div class="impact-box">
+        <h3>5000</h3>
+        <p>Bolsas reutilizables producidas</p>
+      </div>
+
+      <div class="impact-box">
+        <h3>15</h3>
+        <p>Recicladores vinculados</p>
+      </div>
+
+      <div class="impact-box">
+        <h3>30%</h3>
+        <p>Reducción estimada de residuos</p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- INTERVIEWS -->
+
+  <section class="interviews">
+
+    <div class="title">
+
+      <h2>Hallazgos de entrevistas</h2>
+
+      <p>
+        Información recopilada de usuarios y posibles clientes
+      </p>
+
+    </div>
+
+    <div class="testimonial">
+
+      <h4>🛒 Comerciante local</h4>
+
+      <p>
+        “Los clientes valoran más los productos sostenibles,
+        pero buscan precios accesibles.”
+      </p>
+
+    </div>
+
+    <div class="testimonial">
+
+      <h4>🎓 Estudiante universitario</h4>
+
+      <p>
+        “Existe interés en reciclar, pero muchas veces
+        no sabemos dónde llevar el material.”
+      </p>
+
+    </div>
+
+    <div class="testimonial">
+
+      <h4>♻ Reciclador informal</h4>
+
+      <p>
+        “El plástico limpio tiene más valor,
+        pero hace falta apoyo y organización.”
+      </p>
+
+    </div>
+
+  </section>
+
+  <!-- VALUE -->
+
+  <section id="valor" class="value">
+
+    <div class="title">
+
+      <h2>Propuesta de valor</h2>
+
+      <p>
+        ¿Por qué este proyecto puede generar impacto?
+      </p>
+
+    </div>
+
+    <div class="value-content">
+
+      <div class="value-box">
+
+        <h3>✅ Lo que resuelve</h3>
+
+        <p>
+          Reduce contaminación por residuos plásticos,
+          fortalece el reciclaje y genera productos reutilizables
+          con impacto ambiental positivo.
+        </p>
+
+      </div>
+
+      <div class="value-box">
+
+        <h3>🚀 Diferenciación</h3>
+
+        <p>
+          Integra reciclaje, comunidad, reutilización,
+          educación ambiental y métricas de impacto
+          en un solo modelo sostenible.
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- CTA -->
+
+  <section class="cta">
+
+    <h2>
+      La innovación sostenible comienza con pequeñas acciones
+    </h2>
+
+    <p>
+      EcoBolsas Circular Cali busca convertir residuos
+      en oportunidades, promoviendo una economía circular
+      más responsable para la ciudad.
+    </p>
+
+    <a href="#" class="btn">
+      Unirse al proyecto
+    </a>
+
+  </section>
+
+  <!-- FOOTER -->
+
+  <footer>
+
+    <p>
+      EcoBolsas Circular Cali © 2026
+      | Proyecto de Innovación y Economía Circular
+    </p>
+
+  </footer>
+
+
+  <!-- Chat de n8n conectado al agente IA -->
+  <script type="module">
+    import { createChat } from 'https://cdn.jsdelivr.net/npm/@n8n/chat/dist/chat.bundle.es.js';
+
+    createChat({
+      webhookUrl: 'https://alejalopez0926.app.n8n.cloud/webhook/8dc5f15b-78c6-412d-b70c-43e917860df4/chat',
+      initialMessages: [
+        '¡Bienvenido a Imperio Plástico del Valle! 🌿',
+        'Soy tu asistente virtual. Estoy aquí para contarte sobre nuestro proyecto de economía circular, el impacto ambiental que generamos y cómo puedes ser parte del cambio. ¿En qué te puedo ayudar hoy?'
+      ],
+      i18n: {
+        es: {
+          title: 'Imperio Plástico del Valle',
+          subtitle: 'Asistente del proyecto sostenible',
+          inputPlaceholder: 'Escribe tu pregunta...',
+          getStarted: 'Iniciar conversación',
+          closeButtonTooltip: 'Cerrar chat'
+        }
+      },
+      defaultLanguage: 'es'
+    });
+  </script>
+
+</body>
+</html>
